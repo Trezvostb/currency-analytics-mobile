@@ -19,7 +19,7 @@ class FrankfurterTimeoutException extends FrankfurterApiException {
 }
 
 class FrankfurterNetworkException extends FrankfurterApiException {
-  const FrankfurterNetworkException(String message) : super(message);
+  const FrankfurterNetworkException(super.message);
 }
 
 class FrankfurterHttpException extends FrankfurterApiException {
@@ -37,7 +37,7 @@ class FrankfurterEmptyRatesException extends FrankfurterApiException {
 }
 
 class FrankfurterMalformedResponseException extends FrankfurterApiException {
-  const FrankfurterMalformedResponseException(String message) : super(message);
+  const FrankfurterMalformedResponseException(super.message);
 }
 
 class FrankfurterApi {
