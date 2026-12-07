@@ -19,7 +19,7 @@ class FrankfurterTimeoutException extends FrankfurterApiException {
 }
 
 class FrankfurterNetworkException extends FrankfurterApiException {
-  const FrankfurterNetworkException(String message) : super(message);
+  const FrankfurterNetworkException(super.message);
 }
 
 class FrankfurterHttpException extends FrankfurterApiException {
@@ -37,7 +37,7 @@ class FrankfurterEmptyRatesException extends FrankfurterApiException {
 }
 
 class FrankfurterMalformedResponseException extends FrankfurterApiException {
-  const FrankfurterMalformedResponseException(String message) : super(message);
+  const FrankfurterMalformedResponseException(super.message);
 }
 
 class FrankfurterApi {
@@ -61,7 +61,7 @@ class FrankfurterApi {
         'to': targetCurrency,
       }),
     );
-    final rates = _readRates(response);
+    final rates = _readRates(response['rates']);
     if (rates.isEmpty) {
       throw const FrankfurterEmptyRatesException();
     }
@@ -88,7 +88,7 @@ class FrankfurterApi {
         'to': targetCurrency,
       }),
     );
-    final ratesByDate = _readRates(response);
+    final ratesByDate = _readRates(response['rates']);
     if (ratesByDate.isEmpty) {
       throw const FrankfurterEmptyRatesException();
     }
